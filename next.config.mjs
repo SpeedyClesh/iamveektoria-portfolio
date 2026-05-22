@@ -1,14 +1,11 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: 'https',
         hostname: 'pbs.twimg.com',
-      },
-      {
-        protocol: 'https',
-        hostname: 'ugc.production.linktr.ee',
       },
     ],
   },

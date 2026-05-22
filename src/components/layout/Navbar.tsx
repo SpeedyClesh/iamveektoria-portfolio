@@ -38,9 +38,11 @@ export default function Navbar() {
         <div className="max-w-7xl mx-auto px-6 lg:px-12 h-20 flex items-center justify-between">
           {/* Logo */}
           <a href="#" className="group flex items-center gap-3">
-            <div className="w-8 h-8 rounded-full bg-magenta flex items-center justify-center text-white text-xs font-bold font-display glow-magenta">
-              V
-            </div>
+            <img
+  src="/images/pfp.jpg"
+  alt="Victoria"
+  className="w-8 h-8 rounded-full object-cover object-top"
+/>
             <span className="font-display text-lg font-semibold tracking-wide text-white group-hover:text-magenta-light transition-colors duration-300">
               {siteConfig.name}
             </span>

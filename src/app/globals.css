@@ -178,8 +178,10 @@ body {
 }
 
 .marquee-content {
-  display: inline-block;
+  display: inline-flex;
+  white-space: nowrap;
   animation: marquee 30s linear infinite;
+  will-change: transform;
 }
 
 @keyframes marquee {
@@ -198,4 +200,86 @@ body {
   transform: translate(-50%, -50%);
   transition: left 0.1s ease, top 0.1s ease;
   z-index: 0;
+}
+
+/* Marquee fix */
+.marquee-content {
+  display: inline-flex !important;
+  white-space: nowrap !important;
+  animation: marquee 30s linear infinite !important;
+  will-change: transform;
+}
+
+/* Hero image frame fix */
+.hero-image-frame {
+  position: relative;
+  width: 320px;
+  height: 480px;
+  margin-top: 2rem;
+  margin-bottom: 3rem;
+  flex-shrink: 0;
+}
+
+@media (min-width: 1024px) {
+  .hero-image-frame {
+    width: 400px;
+    height: 540px;
+  }
+}
+
+.hero-image-frame .image-inner {
+  position: absolute;
+  inset: 0;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  border: 1px solid rgba(212,0,122,0.25);
+  box-shadow: 0 0 40px rgba(212,0,122,0.15);
+}
+
+.hero-image-frame .image-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+/* Hero frame hard override */
+.hero-image-frame {
+  border-radius: 1.5rem !important;
+  overflow: hidden !important;
+}
+.hero-image-frame .image-inner {
+  border-radius: 1.5rem !important;
+  overflow: hidden !important;
+}
+
+.hero-image-frame,
+.hero-image-frame .image-inner,
+.hero-image-frame img {
+  border-radius: 1.5rem !important;
+  overflow: hidden !important;
+  -webkit-mask-image: -webkit-radial-gradient(white, black) !important;
+}
+
+.hero-image-frame,
+.hero-image-frame .image-inner,
+.hero-image-frame img {
+  border-radius: 1.5rem !important;
+  overflow: hidden !important;
+  -webkit-mask-image: -webkit-radial-gradient(white, black) !important;
+}
+
+/* Nuclear corner fix */
+.hero-image-frame {
+  border-radius: 1.5rem !important;
+  overflow: hidden !important;
+  isolation: isolate !important;
+  transform: translateZ(0) !important;
+}
+.hero-image-frame * {
+  border-radius: inherit !important;
+}
+.hero-image-frame img {
+  border-radius: 0 !important;
+  display: block !important;
 }
